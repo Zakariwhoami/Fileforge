@@ -138,6 +138,10 @@ function ToolWorkspace({ toolId }) {
 
   const saved = job && job.outputBytes != null ? job.inputBytes - job.outputBytes : 0
 
+  // Guests only get the image tools. Wait for the server to say who is using the page.
+  const guestLocked = !tool.guest && usage?.plan === 'guest'
+  const checking = !tool.guest && !usage
+
   return (
     <div className="min-h-dvh bg-slate-50">
       <AppHeader />
@@ -169,7 +173,31 @@ function ToolWorkspace({ toolId }) {
           </div>
         )}
 
-        {job ? (
+        {guestLocked ? (
+          <div className="mt-6 rounded-2xl border border-blue-100 bg-white p-6">
+            <div className="flex items-center gap-2 font-semibold text-slate-900">
+              <Lock size={18} className="text-blue-600" />
+              Sign up free to use {tool.title}
+            </div>
+            <p className="mt-2 text-sm text-slate-600">
+              Without an account you can use Compress image and Convert image, 3 times a day. A free
+              account unlocks every tool and gives you more conversions.
+            </p>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <Link to="/register" state={authState} className={buttonPrimary}>
+                Create a free account
+              </Link>
+              <Link to="/login" state={authState} className={buttonSecondary}>
+                Log in
+              </Link>
+              <Link to="/tools/compress-image" className={buttonSecondary}>
+                Try an image tool
+              </Link>
+            </div>
+          </div>
+        ) : checking ? (
+          <p className="mt-6 text-sm text-slate-500">Loading...</p>
+        ) : job ? (
           <div className="mt-6 rounded-2xl border border-green-200 bg-white p-6">
             <div className="flex items-center gap-2 font-semibold text-green-700">
               <CheckCircle2 size={20} />
@@ -195,33 +223,47 @@ function ToolWorkspace({ toolId }) {
                   Process another file
                 </button>
               </div>
-            ) : (
-              <>
-                <p className="mt-5 text-sm text-slate-600">
-                  Create a free account to download it. It takes a few seconds, and your file will
-                  download right after.
-                </p>
-                <div className="mt-4 flex flex-wrap gap-3">
-                  <Link
-                    to="/register"
-                    state={{ from: '/dashboard' }}
-                    onClick={() => setPendingDownload(job.id)}
-                    className={buttonPrimary}
-                  >
-                    <Lock size={16} />
-                    Sign up free to download
-                  </Link>
-                  <Link
-                    to="/login"
-                    state={{ from: '/dashboard' }}
-                    onClick={() => setPendingDownload(job.id)}
-                    className={buttonSecondary}
-                  >
-                    I have an account
-                  </Link>
-                </div>
-              </>
-            )}
+            ) 
+            : 
+            // (
+            //   <>
+            //     <p className="mt-5 text-sm text-slate-600">
+            //       Create a free account to download it. It takes a few seconds, and your file will
+            //       download right after.
+            //     </p>
+            //     <div className="mt-4 flex flex-wrap gap-3">
+            //       <Link
+            //         to="/register"
+            //         state={{ from: '/dashboard' }}
+            //         onClick={() => setPendingDownload(job.id)}
+            //         className={buttonPrimary}
+            //       >
+            //         <Lock size={16} />
+            //         Sign up free to download
+            //       </Link>
+            //       <Link
+            //         to="/login"
+            //         state={{ from: '/dashboard' }}
+            //         onClick={() => setPendingDownload(job.id)}
+            //         className={buttonSecondary}
+            //       >
+            //         I have an account
+            //       </Link>
+            //     </div>
+            //   </>
+            // )
+            (
+              <div className="mt-6 flex flex-wrap gap-3">
+                <button onClick={download} className={buttonPrimary}>
+                  <Download size={18} />
+                  Download
+                </button>
+                <button onClick={reset} className={buttonSecondary}>
+                  Process another file
+                </button>
+              </div>
+            ) 
+            }
 
             <p className="mt-4 text-xs text-slate-500">
               The file is kept for 1 hour, then deleted from our server.

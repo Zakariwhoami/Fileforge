@@ -59,7 +59,7 @@ export default function AuthLayout({ title, subtitle, children, footer }) {
 
       <main className="flex items-center justify-center px-6 py-6 sm:py-8">
         <div className="w-full max-w-md">
-          <Logo className="mb-4 inline-block lg:hidden" />
+          <Logo className="mb-4 lg:hidden" />
 
           <h1 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
             {title}

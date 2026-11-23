@@ -30,6 +30,7 @@ export async function getUsage(req) {
     limit: plan.dailyLimit,
     remaining: plan.dailyLimit == null ? null : Math.max(0, plan.dailyLimit - used),
     maxBytes: plan.maxBytes,
+    tools: plan.tools,
     isAdmin: account.role === 'admin',
   }
 }

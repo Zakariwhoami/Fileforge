@@ -3,6 +3,7 @@ import { FileText, FileType2, Image as ImageIcon, Minimize2 } from 'lucide-react
 export const tools = [
   {
     id: 'compress-image',
+    guest: true, // guests may use this tool (the server enforces it too)
     group: 'Compress',
     title: 'Compress image',
     description: 'Reduce image file size.',
@@ -16,6 +17,7 @@ export const tools = [
   },
   {
     id: 'convert-image',
+    guest: true, // guests may use this tool (the server enforces it too)
     group: 'Convert',
     title: 'Convert image',
     description: 'Switch between JPG, PNG and WebP.',

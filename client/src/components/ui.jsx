@@ -2,13 +2,37 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Eye, EyeOff } from 'lucide-react'
 
+export function LogoMark({ size = 32 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <rect width="32" height="32" rx="8" fill="#2563EB" />
+      <path
+        d="M11 7h7.5L23 11.5V24a1.5 1.5 0 0 1-1.5 1.5H11A1.5 1.5 0 0 1 9.5 24V8.5A1.5 1.5 0 0 1 11 7Z"
+        fill="#fff"
+      />
+      <path d="M18.5 7v3a1.5 1.5 0 0 0 1.5 1.5h3Z" fill="#BFDBFE" />
+      <path
+        d="M13 18.5h6.5m0 0L17 16m2.5 2.5L17 21"
+        stroke="#2563EB"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
 export function Logo({ className = '' }) {
   return (
     <Link
       to="/"
-      className={`text-2xl font-bold tracking-tight text-slate-900 ${className}`}
+      aria-label="FileForge home"
+      className={`flex w-fit items-center gap-2.5 text-2xl font-bold tracking-tight text-slate-900 ${className}`}
     >
-      File<span className="text-blue-600">Forge.</span>
+      <LogoMark />
+      <span>
+        File<span className="text-blue-600">Forge.</span>
+      </span>
     </Link>
   )
 }

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
-import { LogOut } from 'lucide-react'
+import { LogOut, Lock } from 'lucide-react'
 
 import { Logo } from './ui'
 import { useAuth } from '../context/AuthContext'
@@ -56,6 +56,9 @@ export default function AppHeader() {
               }
             >
               {tool.title}
+              {!user && !tool.guest && (
+                <Lock size={12} className="ml-1.5 inline text-slate-400" aria-label="Free account required" />
+              )}
             </NavLink>
           ))}
         </nav>

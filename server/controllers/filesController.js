@@ -17,6 +17,7 @@ import {
   compressPdf,
 } from '../services/documentService.js'
 import { getUsage } from '../services/usageService.js'
+import { PLANS } from '../config/plans.js'
 import { lookupGeo } from '../utils/ip.js'
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
@@ -29,7 +30,7 @@ class HttpError extends Error {
   }
 }
 
-const safeUnlink = (p) => (p ? fs.unlink(p).catch(() => {}) : Promise.resolve())
+const safeUnlink = (p) => (p ? fs.unlink(p).catch(() => { }) : Promise.resolve())
 
 function fail(res, status, message, code) {
   return res.status(status).json({ success: false, code, message })
@@ -133,6 +134,17 @@ export async function processFile(req, res) {
     }
 
     const tool = req.body.tool
+
+    // Guests may only use some tools. This is checked here so it cannot be bypassed in the browser.
+    const allowedTools = PLANS[account.plan].tools
+    if (allowedTools && !allowedTools.includes(tool)) {
+      throw new HttpError(
+        403,
+        'Sign up free to use this tool. Guests can use the image tools.',
+        'TOOL_NOT_ALLOWED'
+      )
+    }
+
     let plan
     if (IMAGE_TOOLS[tool]) plan = await planImage(tool, req, inputPath)
     else if (DOC_TOOLS[tool]) plan = await planDocument(tool, req, inputPath)
@@ -216,13 +228,26 @@ export async function downloadFile(req, res) {
     const id = Number(req.params.id)
     if (!Number.isInteger(id)) return fail(res, 400, 'Invalid file.')
 
-    const userId = requireUser(req, res)
-    if (!userId) return
+    // const userId = requireUser(req, res)
 
+    // History, downloads and deletes are for signed-in users only.
+    function requireUser(req, res) {
+      if (req.account.userId) return req.account.userId
+      fail(res, 401, 'Sign up or log in to download your files.', 'LOGIN_REQUIRED')
+      return null
+    }
+    
+
+    // const { rows } = await pool.query(
+    //   'SELECT * FROM jobs WHERE id = $1 AND user_id = $2',
+    //   [id, userId]
+    // )
     const { rows } = await pool.query(
-      'SELECT * FROM jobs WHERE id = $1 AND user_id = $2',
-      [id, userId]
+      `SELECT * FROM jobs
+   WHERE id = $1 AND (user_id = $2 OR (user_id IS NULL AND guest_id = $3))`,
+      [id, req.account.userId, req.guestId || null]
     )
+
     const job = rows[0]
 
     if (!job || !toJob(job).downloadable) {
