@@ -43,7 +43,9 @@ export async function loadAccount(req, res, next) {
           message: 'This account has been disabled. Contact support.',
         })
       }
-      req.account = { userId: user?.id ?? null, plan: effectivePlan(user), role: user?.role || 'user' }
+      req.account = { userId: user?.id ?? null, plan: effectivePlan(user), role: user?.role || 'user',
+        planExpiresAt: user?.plan_expires_at ?? null,
+      }
     } else {
       // IP blocks only apply to guests, so one bad visitor cannot lock out real users on a shared network.
       const { rows } = await pool.query(

@@ -71,7 +71,7 @@ export async function request(path, options = {}) {
   try {
     res = await fetch(`${API_URL}${path}`, { ...options, headers })
   } catch {
-    throw new Error('Cannot reach the server. Check that the backend is running.')
+    throw new Error(`Cannot reach the server at ${API_ROOT}. Check that the backend is running and the address is right.`)
   }
 
   if (!res.ok) {

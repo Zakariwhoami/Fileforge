@@ -14,6 +14,7 @@ import ForgotPassword from './pages/ForgotPassword'
 import Tool from './pages/Tool'
 import Pricing from './pages/Pricing'
 import Admin from './pages/Admin'
+import BillingCallback from './pages/BillingCallback'
 
 function App() {
   return (
@@ -21,6 +22,8 @@ function App() {
     <BrowserRouter>
       <AuthProvider>
         <Routes>
+          <Route path="/billing/callback" element={<BillingCallback />} />
+
           <Route path="/admin" element={<Admin />} />
 
           <Route path="/tools/:toolId" element={<Tool />} />

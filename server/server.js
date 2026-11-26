@@ -1,33 +1,27 @@
-import os from 'node:os'
 import 'dotenv/config'
+import os from 'node:os'
 import express from 'express'
 import cors from 'cors'
 import helmet from 'helmet'
 
 import authRoutes from './routes/auth.js'
 import filesRoutes from './routes/files.js'
-import adminRoutes from './routes/admin.js'      // imports stay at the top
+import adminRoutes from './routes/admin.js'
+import billingRoutes from './routes/billing.js'
 import { startCleanup } from './services/cleanup.js'
 
-const app = express()                            // 1. create the app first
+const app = express()
 const PORT = process.env.PORT || 5000
 
-app.set('trust proxy', 1)                        // 2. only needed once deployed behind a host
+app.set('trust proxy', 1) // only correct when deployed behind a host's proxy
+
+//____________________________________________-
+// How many proxies sit between the internet and this server.
+// Leave it unset (0) on your own computer. Set TRUST_PROXY=1 when deployed behind one proxy.
+// const proxies = Number(process.env.TRUST_PROXY || 0)
+// if (proxies > 0) app.set('trust proxy', proxies)
 
 app.use(helmet())
-function isLocalNetwork(origin) {
-  try {
-    const { hostname } = new URL(origin)
-    return (
-      hostname === 'localhost' ||
-      /^(127\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.)/.test(hostname) ||
-      hostname.endsWith('.local') ||
-      !hostname.includes('.') // plain computer names such as DESKTOP-ABC
-    )
-  } catch {
-    return false
-  }
-}
 
 // Every network address this computer has right now (Wi-Fi, ethernet, and so on).
 function ownAddresses() {
@@ -67,17 +61,24 @@ app.use(
     },
   })
 )
+
 app.use(express.json())
 
 app.get('/api/health', (req, res) => {
   res.json({ success: true, message: 'FileForge API is running' })
 })
 
-app.use('/api/auth', authRoutes)                 // 3. routes come after the app exists
-app.use('/api/files', filesRoutes)               //    no verifyToken here anymore
+// Routes go last, after CORS and JSON parsing.
+app.use('/api/auth', authRoutes)
+app.use('/api/files', filesRoutes)
 app.use('/api/admin', adminRoutes)
+app.use('/api/billing', billingRoutes)
 
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`)
   startCleanup()
 })
+
+// app.get('/api/debug-ip', (req, res) => {
+//   res.json({ ip: req.ip, forwarded: req.headers['x-forwarded-for'] })
+// })
