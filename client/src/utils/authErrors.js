@@ -10,6 +10,9 @@ const messages = {
     'Too many attempts. Wait a few minutes, then try again.',
   'auth/popup-closed-by-user':
     'The Google window was closed before sign-in finished.',
+  'auth/expired-action-code': 'This link has expired or was already used. Request a new one.',
+  'auth/invalid-action-code': 'This link has expired or was already used. Request a new one.',
+  'auth/requires-recent-login': 'For your security, log in again and then retry.',
   'auth/network-request-failed':
     'Network problem. Check your connection and try again.',
   'auth/operation-not-allowed':

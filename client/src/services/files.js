@@ -58,7 +58,7 @@ export function takePendingDownload() {
   }
 }
 
-export async function request(path, options = {}) {
+export async function request(path, options = {}, retried = false) {
   // Wait until Firebase has restored the saved login, so a signed-in user is not sent as a guest.
   if (typeof auth.authStateReady === 'function') await auth.authStateReady()
 
@@ -76,6 +76,16 @@ export async function request(path, options = {}) {
 
   if (!res.ok) {
     const data = await res.json().catch(() => ({}))
+
+    // The user may have verified their email in another tab. Refresh the login and try once more.
+    if (data.code === 'EMAIL_NOT_VERIFIED' && user && !retried) {
+      await user.reload().catch(() => {})
+      if (user.emailVerified) {
+        await user.getIdToken(true)
+        return request(path, options, true)
+      }
+    }
+
     const err = new Error(
       data.message ||
         data.error ||

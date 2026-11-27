@@ -168,6 +168,10 @@ export default function Home() {
       <footer className="mx-auto flex max-w-6xl flex-col gap-2 px-6 py-8 text-sm text-slate-500 sm:flex-row sm:justify-between">
         <span>FileForge. Your files, transformed.</span>
         <span>Uploaded files are deleted after download or when they expire.</span>
+        <span className="flex gap-4">
+          <Link to="/terms" className="hover:text-slate-800">Terms</Link>
+          <Link to="/privacy" className="hover:text-slate-800">Privacy</Link>
+        </span>
       </footer>
     </div>
   )

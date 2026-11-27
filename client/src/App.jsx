@@ -15,6 +15,9 @@ import Tool from './pages/Tool'
 import Pricing from './pages/Pricing'
 import Admin from './pages/Admin'
 import BillingCallback from './pages/BillingCallback'
+import AuthAction from './pages/AuthAction'
+import { Terms, Privacy } from './pages/Legal'
+import Account from './pages/Account'
 
 function App() {
   return (
@@ -22,6 +25,10 @@ function App() {
     <BrowserRouter>
       <AuthProvider>
         <Routes>
+          <Route path="/auth/action" element={<AuthAction />} />
+          <Route path="/terms" element={<Terms />} />
+          <Route path="/privacy" element={<Privacy />} />
+          <Route path="/account" element={<Account />} />
           <Route path="/billing/callback" element={<BillingCallback />} />
 
           <Route path="/admin" element={<Admin />} />

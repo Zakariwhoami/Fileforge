@@ -1,6 +1,7 @@
 import { Router } from 'express'
 import { upload } from '../middleware/upload.js'
 import { identify, loadAccount } from '../middleware/identify.js'
+import { uploadLimiter } from '../middleware/rateLimits.js'
 import {
   processFile,
   getUsageInfo,
@@ -28,7 +29,7 @@ function handleUpload(req, res, next) {
 }
 
 router.get('/usage', getUsageInfo)
-router.post('/process', handleUpload, processFile) // guests allowed
+router.post('/process', uploadLimiter, handleUpload, processFile) // guests allowed
 router.post('/claim', claimGuestJobs) // signed in only
 router.get('/history', getHistory) // signed in only
 router.get('/:id/download', downloadFile) // signed in only

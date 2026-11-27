@@ -133,6 +133,12 @@ export default function Register() {
         <GoogleIcon />
         Continue with Google
       </button>
+
+      <p className="mt-4 text-center text-xs text-slate-500">
+        By creating an account you agree to our{' '}
+        <Link to="/terms" className="font-medium text-blue-600 hover:underline">Terms</Link> and{' '}
+        <Link to="/privacy" className="font-medium text-blue-600 hover:underline">Privacy Policy</Link>.
+      </p>
     </AuthLayout>
   )
 }

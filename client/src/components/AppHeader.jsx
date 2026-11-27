@@ -4,7 +4,8 @@ import { LogOut, Lock } from 'lucide-react'
 
 import { Logo } from './ui'
 import { useAuth } from '../context/AuthContext'
-import { logoutUser } from '../services/auth'
+import { logoutUser, refreshVerification, resendVerification } from '../services/auth'
+import { friendlyError } from '../utils/authErrors'
 import { getUsage } from '../services/files'
 import { tools } from '../tools'
 
@@ -15,6 +16,32 @@ export default function AppHeader() {
   const location = useLocation()
   const navigate = useNavigate()
   const [isAdmin, setIsAdmin] = useState(false)
+  const [verified, setVerified] = useState(false)
+  const [verifyNote, setVerifyNote] = useState('')
+
+  // Email and password accounts must confirm their email before downloading. Google accounts are already confirmed.
+  const needsVerify = Boolean(
+    user && !verified && !user.emailVerified && user.providerData?.some((p) => p.providerId === 'password')
+  )
+
+  async function resend() {
+    setVerifyNote('')
+    try {
+      await resendVerification()
+      setVerifyNote('Link sent. Check your inbox and spam folder.')
+    } catch (err) {
+      setVerifyNote(friendlyError(err))
+    }
+  }
+
+  async function checkVerified() {
+    try {
+      if (await refreshVerification()) setVerified(true)
+      else setVerifyNote('Not verified yet. Open the link in the email first.')
+    } catch (err) {
+      setVerifyNote(friendlyError(err))
+    }
+  }
 
   useEffect(() => {
     if (!user) {
@@ -75,6 +102,12 @@ export default function AppHeader() {
                 </Link>
               )}
               <Link
+                to="/account"
+                className="rounded-lg px-3 py-2 text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+              >
+                Account
+              </Link>
+              <Link
                 to="/dashboard"
                 className="rounded-lg px-3 py-2 text-slate-600 hover:bg-slate-50 hover:text-slate-900"
               >
@@ -108,6 +141,17 @@ export default function AppHeader() {
           )}
         </div>
       </div>
+
+      {needsVerify && (
+        <div className="border-t border-amber-100 bg-amber-50">
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-1 px-6 py-2 text-sm text-amber-900">
+            <span>Verify your email to download your files. We sent a link to {user.email}.</span>
+            <button onClick={resend} className="font-semibold underline">Resend link</button>
+            <button onClick={checkVerified} className="font-semibold underline">I have verified</button>
+            {verifyNote && <span className="text-amber-800">{verifyNote}</span>}
+          </div>
+        </div>
+      )}
     </header>
   )
 }

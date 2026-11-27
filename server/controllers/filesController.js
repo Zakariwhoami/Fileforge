@@ -30,7 +30,7 @@ class HttpError extends Error {
   }
 }
 
-const safeUnlink = (p) => (p ? fs.unlink(p).catch(() => { }) : Promise.resolve())
+const safeUnlink = (p) => (p ? fs.unlink(p).catch(() => {}) : Promise.resolve())
 
 function fail(res, status, message, code) {
   return res.status(status).json({ success: false, code, message })
@@ -228,26 +228,23 @@ export async function downloadFile(req, res) {
     const id = Number(req.params.id)
     if (!Number.isInteger(id)) return fail(res, 400, 'Invalid file.')
 
-    // const userId = requireUser(req, res)
+    const userId = requireUser(req, res)
+    if (!userId) return
 
-    // History, downloads and deletes are for signed-in users only.
-    function requireUser(req, res) {
-      if (req.account.userId) return req.account.userId
-      fail(res, 401, 'Sign up or log in to download your files.', 'LOGIN_REQUIRED')
-      return null
+    // Email and password accounts must confirm their email first.
+    if (req.user?.email_verified === false) {
+      return fail(
+        res,
+        403,
+        'Verify your email to download your files. Check your inbox for the link.',
+        'EMAIL_NOT_VERIFIED'
+      )
     }
-    
 
-    // const { rows } = await pool.query(
-    //   'SELECT * FROM jobs WHERE id = $1 AND user_id = $2',
-    //   [id, userId]
-    // )
     const { rows } = await pool.query(
-      `SELECT * FROM jobs
-   WHERE id = $1 AND (user_id = $2 OR (user_id IS NULL AND guest_id = $3))`,
-      [id, req.account.userId, req.guestId || null]
+      'SELECT * FROM jobs WHERE id = $1 AND user_id = $2',
+      [id, userId]
     )
-
     const job = rows[0]
 
     if (!job || !toJob(job).downloadable) {
