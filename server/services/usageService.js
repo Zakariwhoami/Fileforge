@@ -31,6 +31,10 @@ export async function getUsage(req) {
     remaining: plan.dailyLimit == null ? null : Math.max(0, plan.dailyLimit - used),
     maxBytes: plan.maxBytes,
     tools: plan.tools,
+    maxTotalBytes: plan.maxTotalBytes,
+    batchFiles: plan.batchFiles,
+    mergeFiles: plan.mergeFiles,
     isAdmin: account.role === 'admin',
+    premiumUntil: account.plan === 'premium' ? account.planExpiresAt ?? null : null,
   }
 }

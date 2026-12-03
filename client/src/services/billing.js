@@ -16,11 +16,11 @@ function post(path, body) {
   })
 }
 
-// Returns the Flutterwave payment page address. The amount is decided by the server, not here.
-export async function startCheckout({ interval, currency }) {
-  const data = await post('/checkout', { interval, currency })
+// Returns the Paystack payment page address. The amount is decided by the server, not here.
+// method: "banktransfer" or "card"
+export async function startCheckout({ interval, currency, method }) {
+  const data = await post('/checkout', { interval, currency, method })
   return data.link
 }
 
-export const verifyPayment = ({ transactionId, txRef }) =>
-  post('/verify', { transaction_id: transactionId, tx_ref: txRef })
+export const verifyPayment = ({ reference }) => post('/verify', { reference })

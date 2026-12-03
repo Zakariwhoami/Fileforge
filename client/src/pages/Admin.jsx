@@ -5,7 +5,7 @@ import { toolById } from '../tools'
 import { formatBytes } from '../services/files'
 import * as api from '../services/admin'
 
-const TABS = ['Overview', 'Users', 'Guests', 'Activity', 'Blocked']
+const TABS = ['Overview', 'Users', 'Guests', 'Activity', 'Payments', 'Blocked']
 
 const th = 'whitespace-nowrap px-3 py-2 text-left text-xs font-semibold text-slate-500'
 const td = 'px-3 py-2.5 align-top text-sm text-slate-700'
@@ -421,6 +421,112 @@ function Blocked() {
   )
 }
 
+const money = (currency, amount) => `${currency} ${Number(amount).toLocaleString()}`
+
+function Payments() {
+  const [status, setStatus] = useState('')
+  const [page, setPage] = useState(0)
+  const [{ data, error, loading }, reload] = useData(
+    () => api.getPayments({ status, page }),
+    [status, page]
+  )
+  const [run, message] = useAction(reload)
+  const rows = data?.rows || []
+  const summary = data?.summary || []
+
+  return (
+    <div>
+      <div className="mb-4 grid gap-3 sm:grid-cols-2 md:grid-cols-4">
+        {summary.length === 0 && (
+          <p className="text-sm text-slate-500 sm:col-span-4">No payments in the last 30 days.</p>
+        )}
+        {summary.map((s) => (
+          <div key={s.currency} className="rounded-2xl border border-slate-200 bg-white p-4">
+            <p className="text-2xl font-semibold text-slate-900">{money(s.currency, s.revenue)}</p>
+            <p className="mt-1 text-sm text-slate-500">Paid in 30 days ({s.paid} payments)</p>
+            <p className="mt-2 text-xs text-slate-500">{s.pending} pending, {s.failed} failed</p>
+          </div>
+        ))}
+      </div>
+
+      <div className="mb-3">
+        <select
+          value={status}
+          onChange={(e) => {
+            setPage(0)
+            setStatus(e.target.value)
+          }}
+          className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm"
+        >
+          <option value="">All payments</option>
+          <option value="paid">Paid</option>
+          <option value="pending">Pending</option>
+          <option value="failed">Failed</option>
+        </select>
+      </div>
+
+      <Notice error={error} message={message} />
+
+      <Table
+        head={['Date', 'User', 'Plan', 'Amount', 'Status', 'Reference', 'Actions']}
+        loading={loading}
+        empty="No payments found."
+      >
+        {rows.map((p) => (
+          <tr key={p.id}>
+            <td className={`${td} whitespace-nowrap`}>{when(p.created_at)}</td>
+            <td className={td}>
+              {p.email || <span className="text-slate-400">Deleted user</span>}
+              {p.display_name && <p className="text-xs text-slate-500">{p.display_name}</p>}
+            </td>
+            <td className={td}>{p.billing_interval === 'year' ? 'Yearly' : 'Monthly'}</td>
+            <td className={`${td} whitespace-nowrap font-medium`}>{money(p.currency, p.amount)}</td>
+            <td className={td}>
+              <Badge tone={p.status === 'paid' ? 'green' : p.status === 'failed' ? 'red' : 'slate'}>
+                {p.status}
+              </Badge>
+              {p.paid_at && <p className="mt-1 text-xs text-slate-500">{when(p.paid_at)}</p>}
+            </td>
+            <td className={`${td} max-w-40 truncate font-mono text-xs`} title={p.tx_ref}>{p.tx_ref}</td>
+            <td className={td}>
+              {p.status !== 'paid' && (
+                <div className="flex flex-wrap gap-1.5">
+                  <Btn
+                    onClick={() =>
+                      run(async () => {
+                        const result = await api.recheckPayment(p.id)
+                        if (result.status !== 'paid') {
+                          throw new Error(`Paystack says this payment is ${result.status}.`)
+                        }
+                      })
+                    }
+                  >
+                    Re-check
+                  </Btn>
+                  {p.user_id && (
+                    <Btn
+                      danger
+                      onClick={() =>
+                        run(
+                          () => api.grantPayment(p.id),
+                          `Give ${p.email} Premium without Paystack confirming? Only do this after you have seen the money in your account.`
+                        )
+                      }
+                    >
+                      Mark paid
+                    </Btn>
+                  )}
+                </div>
+              )}
+            </td>
+          </tr>
+        ))}
+      </Table>
+      <Pager page={page} setPage={setPage} hasMore={data?.hasMore} />
+    </div>
+  )
+}
+
 export default function Admin() {
   const [tab, setTab] = useState('Overview')
   const [filter, setFilter] = useState({})
@@ -478,6 +584,7 @@ export default function Admin() {
           {tab === 'Users' && <Users openActivity={openActivity} />}
           {tab === 'Guests' && <Guests openActivity={openActivity} />}
           {tab === 'Activity' && <Activity filter={filter} clearFilter={() => setFilter({})} />}
+          {tab === 'Payments' && <Payments />}
           {tab === 'Blocked' && <Blocked />}
         </div>
       </main>

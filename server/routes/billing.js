@@ -6,7 +6,7 @@ import { getPlans, checkout, verifyPayment, webhook } from '../controllers/billi
 const router = Router()
 
 router.get('/plans', getPlans) // public prices
-router.post('/webhook', webhook) // called by Flutterwave, protected by the secret hash
+router.post('/webhook', webhook) // called by Paystack, protected by its signature
 router.post('/checkout', paymentLimiter, identify, loadAccount, checkout) // signed in only
 router.post('/verify', identify, loadAccount, verifyPayment) // signed in only
 

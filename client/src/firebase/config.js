@@ -1,5 +1,5 @@
 import { initializeApp } from 'firebase/app'
-import { getAuth, GoogleAuthProvider } from 'firebase/auth'
+import { getAuth, GoogleAuthProvider, connectAuthEmulator } from 'firebase/auth'
 
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
@@ -15,3 +15,10 @@ const app = initializeApp(firebaseConfig)
 export const auth = getAuth(app)
 export const googleProvider = new GoogleAuthProvider()
 export default app
+
+// Offline development: log in against the Firebase Auth emulator on this computer instead of Firebase.
+// Only active when started with "npm run dev:offline". Never build the site with that mode.
+if (import.meta.env.VITE_USE_AUTH_EMULATOR === 'true') {
+  connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true })
+  console.warn('OFFLINE MODE: using the local Firebase Auth emulator.')
+}

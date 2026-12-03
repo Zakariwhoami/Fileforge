@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom'
 import AppHeader from '../components/AppHeader'
 
-
-const CONTACT_EMAIL = 'zakarisalisedu.sudo@gmail.com'
-const COUNTRY = 'Nigeria'
+// CHANGE THESE before you launch.
+const CONTACT_EMAIL = 'support@your-domain.com'
+const COUNTRY = '[your country]'
 const UPDATED = '26 November 2026'
 
 function Page({ title, children }) {
@@ -66,7 +66,7 @@ export function Terms() {
       <Section title="4. Premium">
         <p>
           Premium is paid in advance for one month or one year and does not renew automatically. When it
-          ends, your account returns to the Free plan. Payments are handled by Flutterwave. Once Premium
+          ends, your account returns to the Free plan. Payments are handled by Paystack. Once Premium
           is active, payments are generally not refundable, except where the law requires. If something
           went wrong with a payment, contact us at {CONTACT_EMAIL}.
         </p>
@@ -105,7 +105,7 @@ export function Privacy() {
         <p><strong>Your files.</strong> Files are used only to perform the conversion you asked for. They are deleted right after processing, and the result is deleted after 1 hour. We do not look at the contents of your files.</p>
         <p><strong>Usage records.</strong> For each conversion we keep the tool used, the file name, file sizes, the time, your IP address and the approximate location worked out from it. These records are deleted after 30 days.</p>
         <p><strong>Guest visitors.</strong> If you use the site without an account, a random identifier is saved in your browser so we can apply the daily limit.</p>
-        <p><strong>Payments.</strong> Payments are processed by Flutterwave. We keep a payment reference, the amount, the currency and the status. We never see or store your card or bank details.</p>
+        <p><strong>Payments.</strong> Payments are processed by Paystack. We keep a payment reference, the amount, the currency and the status. We never see or store your card or bank details.</p>
       </Section>
       <Section title="Why we use it">
         <p>
@@ -117,7 +117,7 @@ export function Privacy() {
         <p>
           Site administrators can see account details, file names, usage records and approximate
           location, to help with support and to stop abuse. They cannot open your files. We also rely on
-          service providers: Google Firebase for login, Flutterwave for payments, and our hosting
+          service providers: Google Firebase for login, Paystack for payments, and our hosting
           provider.
         </p>
       </Section>
@@ -130,7 +130,7 @@ export function Privacy() {
       <Section title="Your choices">
         <p>
           You can delete your account on the Account page. This removes your account, history and
-          payment records from our database. Flutterwave keeps its own payment records under its own
+          payment records from our database. Paystack keeps its own payment records under its own
           policy. To ask for a copy of your data or for any other request, email {CONTACT_EMAIL}.
         </p>
       </Section>

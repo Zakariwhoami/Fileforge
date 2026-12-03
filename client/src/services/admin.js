@@ -30,3 +30,7 @@ export const resetGuestUsage = (guestId) => send('POST', '/guests/reset', { gues
 export const resetIpUsage = (ip) => send('POST', '/ips/reset', { ip })
 export const addBlock = (kind, value, reason) => send('POST', '/blocks', { kind, value, reason })
 export const removeBlock = (id) => send('DELETE', `/blocks/${id}`)
+
+export const getPayments = (params) => get('/payments', params)
+export const recheckPayment = (id) => send('POST', `/payments/${id}/recheck`)
+export const grantPayment = (id) => send('POST', `/payments/${id}/grant`)

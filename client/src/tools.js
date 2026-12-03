@@ -1,33 +1,87 @@
-import { FileText, FileType2, Image as ImageIcon, Minimize2 } from 'lucide-react'
+import {
+  FileText,
+  FileType2,
+  FileImage,
+  Image as ImageIcon,
+  Layers,
+  Minimize2,
+  Smartphone
+} from 'lucide-react'
 
+const IMAGE_EXTS = ['.jpg', '.jpeg', '.png', '.webp']
+
+// guest:    guests may use it (the server enforces this too, see server/config/plans.js)
+// batch:    Premium users can select several files and get one ZIP
+// multi:    the tool combines several files into one PDF
 export const tools = [
   {
     id: 'compress-image',
-    guest: true, // guests may use this tool (the server enforces it too)
     group: 'Compress',
     title: 'Compress image',
     description: 'Reduce image file size.',
     icon: Minimize2,
     ready: true,
-    exts: ['.jpg', '.jpeg', '.png', '.webp'],
+    guest: true,
+    batch: true,
+    exts: IMAGE_EXTS,
     mimes: ['image/jpeg', 'image/png', 'image/webp'],
-    hint: `JPG, PNG or WebP`,
+    hint: 'JPG, PNG or WebP',
     action: 'Compress',
     hasQuality: true,
   },
   {
     id: 'convert-image',
-    guest: true, // guests may use this tool (the server enforces it too)
     group: 'Convert',
     title: 'Convert image',
     description: 'Switch between JPG, PNG and WebP.',
     icon: ImageIcon,
     ready: true,
-    exts: ['.jpg', '.jpeg', '.png', '.webp'],
+    guest: true,
+    batch: true,
+    exts: [...IMAGE_EXTS, '.heic', '.heif'],
     mimes: ['image/jpeg', 'image/png', 'image/webp'],
-    hint: `JPG, PNG or WebP`,
+    hint: 'JPG, PNG, WebP or HEIC',
     action: 'Convert',
     hasTarget: true,
+  },
+  {
+    id: 'heic-to-jpg',
+    group: 'Convert',
+    title: 'HEIC to JPG',
+    description: 'Turn iPhone photos into JPG.',
+    icon: Smartphone,
+    ready: true,
+    guest: true,
+    batch: true,
+    exts: ['.heic', '.heif'],
+    hint: 'HEIC photos from an iPhone',
+    action: 'Convert to JPG',
+  },
+  {
+    id: 'images-to-pdf',
+    group: 'Convert',
+    title: 'Images to PDF',
+    description: 'Put several images into one PDF.',
+    icon: FileImage,
+    ready: true,
+    multi: true,
+    minFiles: 1,
+    exts: [...IMAGE_EXTS, '.heic', '.heif'],
+    hint: 'JPG, PNG, WebP or HEIC images',
+    action: 'Create PDF',
+  },
+  {
+    id: 'merge-pdf',
+    group: 'Organize',
+    title: 'Merge PDF',
+    description: 'Join PDF files into one.',
+    icon: Layers,
+    ready: true,
+    multi: true,
+    minFiles: 2,
+    exts: ['.pdf'],
+    hint: 'Two or more PDF files',
+    action: 'Merge PDFs',
   },
   {
     id: 'word-to-pdf',
@@ -36,6 +90,8 @@ export const tools = [
     description: 'Turn .docx files into PDFs.',
     icon: FileText,
     ready: true,
+    batch: true,
+    batchCap: 5,
     exts: ['.docx', '.doc'],
     hint: 'A Word document (.docx or .doc)',
     action: 'Convert to PDF',
@@ -48,6 +104,8 @@ export const tools = [
     description: 'Make PDFs easier to send.',
     icon: Minimize2,
     ready: true,
+    batch: true,
+    batchCap: 10,
     exts: ['.pdf'],
     hint: 'A PDF file',
     action: 'Compress PDF',

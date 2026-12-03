@@ -1,5 +1,5 @@
 import { Router } from 'express'
-import { upload } from '../middleware/upload.js'
+import { upload, UPLOAD_FIELDS } from '../middleware/upload.js'
 import { identify, loadAccount } from '../middleware/identify.js'
 import { uploadLimiter } from '../middleware/rateLimits.js'
 import {
@@ -17,13 +17,14 @@ const router = Router()
 router.use(identify, loadAccount)
 
 function handleUpload(req, res, next) {
-  upload.single('file')(req, res, (err) => {
+  upload.fields(UPLOAD_FIELDS)(req, res, (err) => {
     if (!err) return next()
     const tooBig = err.code === 'LIMIT_FILE_SIZE'
+    const tooMany = ['LIMIT_FILE_COUNT', 'LIMIT_UNEXPECTED_FILE'].includes(err.code)
     res.status(tooBig ? 413 : 400).json({
       success: false,
-      code: tooBig ? 'FILE_TOO_LARGE' : undefined,
-      message: tooBig ? 'That file is too large.' : err.message,
+      code: tooBig ? 'FILE_TOO_LARGE' : tooMany ? 'TOO_MANY_FILES' : undefined,
+      message: tooBig ? 'That file is too large.' : tooMany ? 'Too many files at once.' : err.message,
     })
   })
 }

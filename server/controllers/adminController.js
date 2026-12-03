@@ -1,4 +1,5 @@
 import pool from '../config/database.js'
+import { activate, matches, verifyByReference } from './billingController.js'
 
 const PAGE = 25
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
@@ -224,4 +225,89 @@ export const removeBlock = wrap(async (req, res) => {
   const { rows } = await pool.query('DELETE FROM blocks WHERE id = $1 RETURNING kind, value', [id])
   if (rows[0]) await audit(req, 'unblock', `${rows[0].kind}:${rows[0].value}`)
   ok(res)
+})
+
+export const listPayments = wrap(async (req, res) => {
+  const status = ['pending', 'paid', 'failed'].includes(req.query.status) ? req.query.status : null
+  const { limit, offset } = paging(req)
+
+  const [list, summary] = await Promise.all([
+    pool.query(
+      `SELECT p.id, p.tx_ref, p.billing_interval, p.amount, p.currency, p.status,
+              p.created_at, p.paid_at, p.user_id, u.email, u.display_name
+       FROM payments p LEFT JOIN users u ON u.id = p.user_id
+       WHERE ($1::text IS NULL OR p.status = $1)
+       ORDER BY p.created_at DESC
+       LIMIT $2 OFFSET $3`,
+      [status, limit, offset]
+    ),
+    pool.query(
+      `SELECT currency,
+         COUNT(*) FILTER (WHERE status = 'paid')::int AS paid,
+         COALESCE(SUM(amount) FILTER (WHERE status = 'paid'), 0)::float AS revenue,
+         COUNT(*) FILTER (WHERE status = 'pending')::int AS pending,
+         COUNT(*) FILTER (WHERE status = 'failed')::int AS failed
+       FROM payments
+       WHERE created_at > NOW() - INTERVAL '30 days'
+       GROUP BY currency ORDER BY currency`
+    ),
+  ])
+
+  ok(res, { ...sliceRows(list.rows), summary: summary.rows })
+})
+
+async function findPayment(req, res) {
+  const id = toId(req.params.id)
+  if (!id) {
+    fail(res, 400, 'Invalid payment.')
+    return null
+  }
+  const { rows } = await pool.query('SELECT * FROM payments WHERE id = $1', [id])
+  if (!rows[0]) {
+    fail(res, 404, 'Payment not found.')
+    return null
+  }
+  return rows[0]
+}
+
+// Asks Paystack about a payment. Fixes the case where the webhook never arrived.
+export const recheckPayment = wrap(async (req, res) => {
+  const payment = await findPayment(req, res)
+  if (!payment) return
+  if (payment.status === 'paid') return ok(res, { status: 'paid' })
+  if (!process.env.PAYSTACK_SECRET_KEY) return fail(res, 503, 'Payments are not set up on the server.')
+
+  let data
+  try {
+    data = await verifyByReference(payment.tx_ref)
+  } catch (err) {
+    console.error(err.message)
+    return fail(res, 502, 'Paystack has no record of this payment, or could not be reached.')
+  }
+
+  if (!matches(payment, data)) {
+    return fail(res, 400, "Paystack's record does not match this order. Check it in your dashboard.")
+  }
+
+  if (data.status === 'success') {
+    await activate(payment, data.id)
+    await audit(req, 'recheck_payment', `payment:${payment.id}`, 'confirmed paid')
+    return ok(res, { status: 'paid' })
+  }
+  if (['failed', 'reversed'].includes(data.status)) {
+    await pool.query(`UPDATE payments SET status = 'failed' WHERE id = $1`, [payment.id])
+  }
+  ok(res, { status: data.status })
+})
+
+// Manual override for support cases, for example after checking a bank statement. Always recorded.
+export const grantPayment = wrap(async (req, res) => {
+  const payment = await findPayment(req, res)
+  if (!payment) return
+  if (payment.status === 'paid') return ok(res, { status: 'paid' })
+  if (!payment.user_id) return fail(res, 400, 'The user of this payment no longer exists.')
+
+  await activate(payment, `manual-${payment.id}`)
+  await audit(req, 'grant_payment', `payment:${payment.id}`, `manual, user ${payment.user_id}`)
+  ok(res, { status: 'paid' })
 })

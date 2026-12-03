@@ -11,13 +11,13 @@ const buttonPrimary =
 const buttonSecondary =
   'rounded-xl border border-slate-200 bg-white px-5 py-2.5 font-medium text-slate-700 hover:bg-slate-50'
 
-// Flutterwave sends the customer back here after paying.
+// Paystack sends the customer back here after paying.
 export default function BillingCallback() {
   const [params] = useSearchParams()
   const { user } = useAuth()
 
-  const txRef = params.get('tx_ref')
-  const transactionId = params.get('transaction_id')
+  // Paystack adds ?reference=...&trxref=... to the address. Our own cancel link adds status=cancelled.
+  const txRef = params.get('reference') || params.get('trxref')
   const returned = params.get('status')
 
   const [state, setState] = useState(returned === 'cancelled' ? 'cancelled' : 'checking')
@@ -29,7 +29,7 @@ export default function BillingCallback() {
     setState('checking')
     setError('')
     try {
-      const result = await verifyPayment({ transactionId, txRef })
+      const result = await verifyPayment({ reference: txRef })
       setUntil(result.premiumUntil)
       setState(result.status)
     } catch (err) {

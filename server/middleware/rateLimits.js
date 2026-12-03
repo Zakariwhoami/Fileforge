@@ -10,7 +10,7 @@ const limiter = (windowMs, limit, message, extra = {}) =>
     ...extra,
   })
 
-// Every API request, counted per IP address. Flutterwave's webhook is left out.
+// Every API request, counted per IP address. Paystack's webhook is left out.
 export const apiLimiter = limiter(
   60_000,
   120,

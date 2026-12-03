@@ -68,7 +68,7 @@ export default function AppHeader() {
 
         <nav
           aria-label="Tools"
-          className="order-last -mx-2 flex w-full gap-1 overflow-x-auto px-2 md:order-none md:mx-0 md:w-auto md:flex-1 md:px-0"
+          className="order-last -mx-2 flex w-full gap-1 overflow-x-auto px-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:order-none md:mx-0 md:w-auto md:flex-1 md:px-0"
         >
           {liveTools.map((tool) => (
             <NavLink

@@ -98,13 +98,13 @@ export async function request(path, options = {}, retried = false) {
   return res
 }
 
-export async function processFile({ file, tool, quality, target, level }) {
+export async function processFile({ files, tool, quality, target, level }) {
   const body = new FormData()
   body.append('tool', tool)
   if (target) body.append('target', target)
   if (level) body.append('level', level)
   if (quality) body.append('quality', String(quality))
-  body.append('file', file) // append the file last so fields are parsed first
+  for (const file of files) body.append('files', file) // files last so the fields are read first
 
   const res = await request('/files/process', { method: 'POST', body })
   return res.json() // { job, usage }

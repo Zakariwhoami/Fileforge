@@ -14,7 +14,7 @@ import {
 import { tools, toolById } from '../tools'
 import AppHeader from '../components/AppHeader'
 
-const sections = ['Convert', 'Compress'].map((title) => ({
+const sections = ['Convert', 'Compress', 'Organize'].map((title) => ({
   title,
   tools: tools.filter((t) => t.group === title),
 }))

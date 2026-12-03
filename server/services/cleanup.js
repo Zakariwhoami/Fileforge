@@ -29,8 +29,9 @@ async function sweep() {
       for (const name of await fs.readdir(dir)) {
         const filePath = path.join(dir, name)
         const stat = await fs.stat(filePath).catch(() => null)
-        if (stat?.isFile() && Date.now() - stat.mtimeMs > ORPHAN_AGE_MS) {
-          await fs.unlink(filePath).catch(() => {})
+        if (stat && Date.now() - stat.mtimeMs > ORPHAN_AGE_MS) {
+          if (stat.isFile()) await fs.unlink(filePath).catch(() => {})
+          else if (stat.isDirectory()) await fs.rm(filePath, { recursive: true, force: true }).catch(() => {})
         }
       }
     }
