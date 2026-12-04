@@ -15,6 +15,7 @@ export default function Pricing() {
   const [prices, setPrices] = useState(null)
   const [currency, setCurrency] = useState('')
   const [interval, setBilling] = useState('month')
+  const [method, setMethod] = useState('')
   const [usage, setUsage] = useState(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -24,6 +25,7 @@ export default function Pricing() {
     getPlans(currency)
       .then((p) => {
         setPrices(p)
+        setMethod((m) => (p.methods.includes(m) ? m : p.methods[0]))
         if (!currency) setCurrency(p.currency)
       })
       .catch((err) => setError(err.message))
@@ -37,7 +39,7 @@ export default function Pricing() {
     setBusy(true)
     setError('')
     try {
-      window.location.href = await startCheckout({ interval, currency: prices.currency })
+      window.location.href = await startCheckout({ interval, currency: prices.currency, method })
     } catch (err) {
       setError(err.message)
       setBusy(false)
@@ -70,7 +72,7 @@ export default function Pricing() {
             <p className="mt-1 text-sm text-slate-500">Try it right now</p>
             <p className="mt-4 text-3xl font-semibold text-slate-900">No account</p>
             <ul className="mt-5 flex-1 space-y-2.5 text-sm text-slate-700">
-              {['3 conversions per day', 'Compress and convert images only', 'Files up to 10 MB', 'Sign up free to download'].map((f) => (
+              {['3 conversions per day', 'Compress and convert images only', 'Files up to 50 MB', 'Sign up free to download'].map((f) => (
                 <li key={f} className="flex gap-2"><Check size={18} className="mt-0.5 shrink-0 text-blue-600" />{f}</li>
               ))}
             </ul>
@@ -84,7 +86,7 @@ export default function Pricing() {
             <p className="mt-1 text-sm text-slate-500">For occasional use</p>
             <p className="mt-4 text-3xl font-semibold text-slate-900">{prices ? money(prices.symbol, 0) : '0'}</p>
             <ul className="mt-5 flex-1 space-y-2.5 text-sm text-slate-700">
-              {['10 conversions per day', 'All tools, including Word to PDF and PDF compression', 'Files up to 25 MB', 'Download your files'].map((f) => (
+              {['10 conversions per day', 'All tools, including Word to PDF and PDF compression', 'Merge PDFs and combine images into a PDF', 'Files up to 100 MB', 'Download your files'].map((f) => (
                 <li key={f} className="flex gap-2"><Check size={18} className="mt-0.5 shrink-0 text-blue-600" />{f}</li>
               ))}
             </ul>
@@ -125,30 +127,48 @@ export default function Pricing() {
             )}
 
             <ul className="mt-5 flex-1 space-y-2.5 text-sm text-slate-700">
-              {['Unlimited conversions', 'Files up to 100 MB', 'Everything in Free'].map((f) => (
+              {['Unlimited conversions', 'Several files at once, in one ZIP download', 'Files unlimited', 'Everything in Free'].map((f) => (
                 <li key={f} className="flex gap-2"><Check size={18} className="mt-0.5 shrink-0 text-blue-600" />{f}</li>
               ))}
             </ul>
 
             {prices && (
-              <div className="mt-5 text-xs text-slate-500">
-                <p>
-                  {prices.method === 'banktransfer'
-                    ? 'Pay by bank transfer. You get the account details on the next page.'
-                    : 'Pay by card.'}
-                </p>
-                <label className="mt-2 flex items-center gap-2">
-                  Currency
-                  <select
-                    value={prices.currency}
-                    onChange={(e) => setCurrency(e.target.value)}
-                    className="rounded-md border border-slate-200 bg-white px-2 py-1 text-xs text-slate-700"
-                  >
-                    {prices.currencies.map((c) => (
-                      <option key={c.code} value={c.code}>{c.code}</option>
+              <div className="mt-5 space-y-2 text-xs text-slate-500">
+                {prices.methods.length > 1 && (
+                  <div className="inline-flex rounded-lg border border-slate-200 p-0.5 font-medium">
+                    {prices.methods.map((m) => (
+                      <button
+                        key={m}
+                        onClick={() => setMethod(m)}
+                        aria-pressed={method === m}
+                        className={`rounded-md px-3 py-1.5 transition ${
+                          method === m ? 'bg-slate-900 text-white' : 'text-slate-600 hover:text-slate-900'
+                        }`}
+                      >
+                        {m === 'banktransfer' ? 'Bank transfer' : 'Card'}
+                      </button>
                     ))}
-                  </select>
-                </label>
+                  </div>
+                )}
+                <p>
+                  {method === 'banktransfer'
+                    ? 'You get a bank account number to transfer to on the next page. Premium turns on as soon as the transfer arrives.'
+                    : 'Pay with your debit or credit card.'}
+                </p>
+                {prices.currencies.length > 1 && (
+                  <label className="flex items-center gap-2">
+                    Currency
+                    <select
+                      value={prices.currency}
+                      onChange={(e) => setCurrency(e.target.value)}
+                      className="rounded-md border border-slate-200 bg-white px-2 py-1 text-xs text-slate-700"
+                    >
+                      {prices.currencies.map((c) => (
+                        <option key={c.code} value={c.code}>{c.code}</option>
+                      ))}
+                    </select>
+                  </label>
+                )}
               </div>
             )}
 

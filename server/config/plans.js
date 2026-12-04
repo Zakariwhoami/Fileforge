@@ -28,8 +28,8 @@ export const PLANS = {
   premium: {
     label: 'Premium',
     dailyLimit: null,
-    maxBytes: 100 * MB,
-    maxTotalBytes: 300 * MB,
+    maxBytes: 1000* MB,
+    maxTotalBytes: 3000* MB,
     batchFiles: 20,
     mergeFiles: 30,
     tools: null,
