@@ -10,6 +10,7 @@ import {
 
 import { useAuth } from '../context/AuthContext'
 import { Logo } from '../components/ui'
+import ThemeToggle from '../components/ThemeToggle'
 
 const tools = [
   { to: '/tools/word-to-pdf', icon: FileText, title: 'Word to PDF', text: 'Turn .docx files into PDFs that look the same everywhere.' },
@@ -26,7 +27,7 @@ const steps = [
 
 function HeroCard() {
   return (
-    <div className="w-full max-w-md rounded-3xl border border-blue-100 bg-white p-6 shadow-xl shadow-blue-100/60">
+    <div className="w-full max-w-md rounded-3xl border border-blue-100 bg-surface p-6 shadow-xl shadow-blue-100/60">
       <div className="flex items-center gap-4">
         <div className="flex min-w-0 flex-1 items-center gap-3 rounded-2xl bg-slate-50 p-4">
           <FileText className="shrink-0 text-slate-400" />
@@ -36,13 +37,13 @@ function HeroCard() {
           </div>
         </div>
 
-        <ArrowRight className="shrink-0 text-blue-600" />
+        <ArrowRight className="shrink-0 text-link" />
 
         <div className="flex min-w-0 flex-1 items-center gap-3 rounded-2xl bg-blue-600 p-4 text-white">
           <FileText className="shrink-0" />
           <div className="min-w-0">
             <p className="truncate text-sm font-semibold">report.pdf</p>
-            <p className="text-xs text-blue-100">1.2 MB</p>
+            <p className="text-xs text-white/90">1.2 MB</p>
           </div>
         </div>
       </div>
@@ -52,7 +53,7 @@ function HeroCard() {
           <CheckCircle2 size={18} className="text-green-600" />
           Conversion finished
         </span>
-        <span className="flex items-center gap-1.5 text-sm font-semibold text-blue-600">
+        <span className="flex items-center gap-1.5 text-sm font-semibold text-link">
           <Download size={16} />
           Download
         </span>
@@ -65,11 +66,12 @@ export default function Home() {
   const { user } = useAuth()
 
   return (
-    <div className="min-h-screen bg-white text-slate-900">
+    <div className="min-h-screen bg-surface text-slate-900">
       <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
         <Logo />
 
         <nav className="flex items-center gap-2 text-sm font-medium">
+          <ThemeToggle />
           {user ? (
             <Link to="/dashboard" className="rounded-lg bg-blue-600 px-4 py-2 text-white hover:bg-blue-700">
               Go to dashboard
@@ -87,7 +89,7 @@ export default function Home() {
         </nav>
       </header>
 
-      <section className="bg-gradient-to-b from-blue-50 to-white">
+      <section className="bg-gradient-to-b from-blue-50 to-surface">
         <div className="mx-auto grid max-w-6xl items-center gap-14 px-6 py-16 lg:grid-cols-2 lg:py-24">
           <div>
             <h1 className="text-4xl font-semibold leading-[1.1] tracking-tight sm:text-6xl">
@@ -109,7 +111,7 @@ export default function Home() {
               {!user && (
                 <Link
                   to="/login"
-                  className="rounded-xl border border-slate-200 bg-white px-6 py-3.5 font-semibold text-slate-700 hover:bg-slate-50"
+                  className="rounded-xl border border-slate-200 bg-surface px-6 py-3.5 font-semibold text-slate-700 hover:bg-slate-50"
                 >
                   Log in
                 </Link>
@@ -133,7 +135,7 @@ export default function Home() {
               to={to}
               className={`flex gap-4 py-6 transition hover:bg-blue-50/40 md:px-6 ${i > 1 ? 'md:border-t md:border-slate-100' : ''} ${i % 2 === 1 ? 'md:border-l md:border-slate-100' : ''}`}
             >
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-link">
                 <Icon size={22} />
               </div>
               <div>

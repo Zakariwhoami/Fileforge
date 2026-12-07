@@ -38,7 +38,7 @@ const LEVEL_OPTIONS = [
 const buttonPrimary =
   'inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 font-semibold text-white hover:bg-blue-700'
 const buttonSecondary =
-  'rounded-xl border border-slate-200 bg-white px-5 py-2.5 font-medium text-slate-700 hover:bg-slate-50'
+  'rounded-xl border border-slate-200 bg-surface px-5 py-2.5 font-medium text-slate-700 hover:bg-slate-50'
 
 function ToolWorkspace({ toolId }) {
   const tool = toolById[toolId]
@@ -64,7 +64,7 @@ function ToolWorkspace({ toolId }) {
     return (
       <div className="flex min-h-dvh flex-col items-center justify-center bg-slate-50 px-6 text-center">
         <h1 className="text-2xl font-semibold text-slate-900">This tool is not available yet</h1>
-        <Link to="/" className="mt-4 font-semibold text-blue-600 hover:underline">
+        <Link to="/" className="mt-4 font-semibold text-link hover:underline">
           Back to home
         </Link>
       </div>
@@ -203,7 +203,7 @@ function ToolWorkspace({ toolId }) {
             {user && usage.plan === 'free' && (
               <>
                 {' '}
-                <Link to="/pricing" className="font-medium text-blue-600 hover:underline">
+                <Link to="/pricing" className="font-medium text-link hover:underline">
                   Upgrade
                 </Link>
               </>
@@ -212,15 +212,15 @@ function ToolWorkspace({ toolId }) {
         )}
 
         {error && (
-          <div role="alert" className="mt-6 rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-700">
+          <div role="alert" className="mt-6 rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-danger">
             {error}
           </div>
         )}
 
         {guestLocked ? (
-          <div className="mt-6 rounded-2xl border border-blue-100 bg-white p-6">
+          <div className="mt-6 rounded-2xl border border-blue-100 bg-surface p-6">
             <div className="flex items-center gap-2 font-semibold text-slate-900">
-              <Lock size={18} className="text-blue-600" />
+              <Lock size={18} className="text-link" />
               Sign up free to use {tool.title}
             </div>
             <p className="mt-2 text-sm text-slate-600">
@@ -242,8 +242,8 @@ function ToolWorkspace({ toolId }) {
         ) : checking ? (
           <p className="mt-6 text-sm text-slate-500">Loading...</p>
         ) : job ? (
-          <div className="mt-6 rounded-2xl border border-green-200 bg-white p-6">
-            <div className="flex items-center gap-2 font-semibold text-green-700">
+          <div className="mt-6 rounded-2xl border border-green-200 bg-surface p-6">
+            <div className="flex items-center gap-2 font-semibold text-success">
               <CheckCircle2 size={20} />
               {user ? 'Done' : 'Your file is ready'}
             </div>
@@ -303,7 +303,7 @@ function ToolWorkspace({ toolId }) {
             </p>
           </div>
         ) : outOfAttempts ? (
-          <div className="mt-6 rounded-2xl border border-blue-100 bg-white p-6">
+          <div className="mt-6 rounded-2xl border border-blue-100 bg-surface p-6">
             <h2 className="font-semibold text-slate-900">
               {user ? 'You have used all of today\u2019s conversions' : 'You have used your free conversions for today'}
             </h2>
@@ -345,10 +345,10 @@ function ToolWorkspace({ toolId }) {
                   choose(e.dataTransfer.files)
                 }}
                 className={`flex cursor-pointer flex-col items-center rounded-2xl border-2 border-dashed px-6 py-14 text-center transition ${
-                  dragging ? 'border-blue-500 bg-blue-50' : 'border-slate-300 bg-white hover:border-blue-400'
+                  dragging ? 'border-blue-500 bg-blue-50' : 'border-slate-300 bg-surface hover:border-blue-400'
                 }`}
               >
-                <UploadCloud size={36} className="text-blue-600" />
+                <UploadCloud size={36} className="text-link" />
                 <p className="mt-4 font-medium text-slate-900">
                   {multiple ? 'Drop files here or click to choose' : 'Drop a file here or click to choose'}
                 </p>
@@ -358,11 +358,11 @@ function ToolWorkspace({ toolId }) {
                 </p>
               </div>
             ) : (
-              <div className="rounded-2xl border border-slate-200 bg-white">
+              <div className="rounded-2xl border border-slate-200 bg-surface">
                 <ul className="divide-y divide-slate-100">
                   {files.map((f, i) => (
                     <li key={`${f.name}-${i}`} className="flex items-center gap-3 p-4">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-link">
                         <FileIcon size={20} />
                       </div>
                       <div className="min-w-0 flex-1">
@@ -413,7 +413,7 @@ function ToolWorkspace({ toolId }) {
                       <button
                         onClick={() => inputRef.current?.click()}
                         disabled={busy}
-                        className="flex items-center gap-1.5 font-medium text-blue-600 hover:underline"
+                        className="flex items-center gap-1.5 font-medium text-link hover:underline"
                       >
                         <Plus size={16} />
                         Add more files
@@ -439,14 +439,14 @@ function ToolWorkspace({ toolId }) {
             {tool.batch && !multiple && usage && (
               <p className="text-xs text-slate-500">
                 Have several files? Premium processes many at once and gives you one ZIP.{' '}
-                <Link to="/pricing" className="font-medium text-blue-600 hover:underline">
+                <Link to="/pricing" className="font-medium text-link hover:underline">
                   See Premium
                 </Link>
               </p>
             )}
 
             {files.length > 0 && tool.hasTarget && (
-              <div className="rounded-2xl border border-slate-200 bg-white p-5">
+              <div className="rounded-2xl border border-slate-200 bg-surface p-5">
                 <p className="text-sm font-medium text-slate-700">Convert to</p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {FORMAT_OPTIONS.map((opt) => {
@@ -462,7 +462,7 @@ function ToolWorkspace({ toolId }) {
                         className={`rounded-lg border px-5 py-2 text-sm font-semibold transition ${
                           selected
                             ? 'border-blue-600 bg-blue-600 text-white'
-                            : 'border-slate-200 bg-white text-slate-700 hover:border-blue-300'
+                            : 'border-slate-200 bg-surface text-slate-700 hover:border-blue-300'
                         } disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-slate-200`}
                       >
                         {opt.label}
@@ -475,7 +475,7 @@ function ToolWorkspace({ toolId }) {
             )}
 
             {files.length > 0 && tool.hasLevel && (
-              <div className="rounded-2xl border border-slate-200 bg-white p-5">
+              <div className="rounded-2xl border border-slate-200 bg-surface p-5">
                 <p className="text-sm font-medium text-slate-700">Compression level</p>
                 <div className="mt-3 grid gap-2 sm:grid-cols-3">
                   {LEVEL_OPTIONS.map((opt) => (
@@ -487,7 +487,7 @@ function ToolWorkspace({ toolId }) {
                       className={`rounded-xl border px-4 py-3 text-left transition ${
                         level === opt.id
                           ? 'border-blue-600 bg-blue-50'
-                          : 'border-slate-200 bg-white hover:border-blue-300'
+                          : 'border-slate-200 bg-surface hover:border-blue-300'
                       }`}
                     >
                       <span className="block text-sm font-semibold text-slate-900">{opt.label}</span>
@@ -499,7 +499,7 @@ function ToolWorkspace({ toolId }) {
             )}
 
             {files.length > 0 && tool.hasQuality && (
-              <div className="rounded-2xl border border-slate-200 bg-white p-5">
+              <div className="rounded-2xl border border-slate-200 bg-surface p-5">
                 <label htmlFor="quality" className="flex justify-between text-sm font-medium text-slate-700">
                   Quality
                   <span className="text-slate-500">{quality}</span>

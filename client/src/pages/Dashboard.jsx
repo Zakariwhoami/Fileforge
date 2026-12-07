@@ -23,7 +23,7 @@ function ToolCard({ tool }) {
   const Icon = tool.icon
   const body = (
     <>
-      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-link">
         <Icon size={22} />
       </div>
       <div className="min-w-0 flex-1">
@@ -40,7 +40,7 @@ function ToolCard({ tool }) {
     </>
   )
 
-  const base = 'flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-5'
+  const base = 'flex items-start gap-4 rounded-2xl border border-slate-200 bg-surface p-5'
 
   return tool.ready ? (
     <Link
@@ -115,7 +115,7 @@ export default function Dashboard() {
               ? 'unlimited conversions.'
               : `${usage.remaining} of ${usage.limit} conversions left today.`}{' '}
             {usage.plan === 'free' && (
-              <Link to="/pricing" className="font-medium text-blue-600 hover:underline">
+              <Link to="/pricing" className="font-medium text-link hover:underline">
                 See Premium
               </Link>
             )}
@@ -136,19 +136,19 @@ export default function Dashboard() {
 
           <section>
             <div className="flex items-center gap-2">
-              <History size={20} className="text-blue-600" />
+              <History size={20} className="text-link" />
               <h2 className="text-lg font-semibold text-slate-900">Recent activity</h2>
             </div>
 
             {historyError && (
-              <p role="alert" className="mt-4 rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-700">
+              <p role="alert" className="mt-4 rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-danger">
                 {historyError}
               </p>
             )}
 
             {jobs && jobs.length === 0 && !historyError && (
-              <div className="mt-4 flex flex-col items-center rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center">
-                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-50 text-blue-600">
+              <div className="mt-4 flex flex-col items-center rounded-2xl border border-dashed border-slate-300 bg-surface px-6 py-12 text-center">
+                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-50 text-link">
                   <Upload size={22} />
                 </div>
                 <p className="mt-4 font-medium text-slate-900">No files processed yet</p>
@@ -159,7 +159,7 @@ export default function Dashboard() {
             )}
 
             {jobs && jobs.length > 0 && (
-              <ul className="mt-4 divide-y divide-slate-100 rounded-2xl border border-slate-200 bg-white">
+              <ul className="mt-4 divide-y divide-slate-100 rounded-2xl border border-slate-200 bg-surface">
                 {jobs.map((job) => (
                   <li key={job.id} className="flex items-center gap-4 px-5 py-4">
                     <div className="min-w-0 flex-1">
@@ -174,7 +174,7 @@ export default function Dashboard() {
                     {job.downloadable ? (
                       <button
                         onClick={() => handleDownload(job)}
-                        className="flex items-center gap-1.5 rounded-lg bg-blue-50 px-3 py-2 text-sm font-semibold text-blue-700 hover:bg-blue-100"
+                        className="flex items-center gap-1.5 rounded-lg bg-blue-50 px-3 py-2 text-sm font-semibold text-link-strong hover:bg-blue-100"
                       >
                         <Download size={16} />
                         Download

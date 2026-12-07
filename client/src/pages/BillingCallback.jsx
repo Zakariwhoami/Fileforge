@@ -9,7 +9,7 @@ import { verifyPayment } from '../services/billing'
 const buttonPrimary =
   'inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 font-semibold text-white hover:bg-blue-700'
 const buttonSecondary =
-  'rounded-xl border border-slate-200 bg-white px-5 py-2.5 font-medium text-slate-700 hover:bg-slate-50'
+  'rounded-xl border border-slate-200 bg-surface px-5 py-2.5 font-medium text-slate-700 hover:bg-slate-50'
 
 // Paystack sends the customer back here after paying.
 export default function BillingCallback() {
@@ -58,7 +58,7 @@ export default function BillingCallback() {
           </>
         ) : state === 'checking' ? (
           <>
-            <Loader2 size={40} className="mx-auto animate-spin text-blue-600" />
+            <Loader2 size={40} className="mx-auto animate-spin text-link" />
             <h1 className="mt-5 text-2xl font-semibold text-slate-900">Confirming your payment</h1>
             <p className="mt-2 text-slate-600">This takes a few seconds.</p>
           </>

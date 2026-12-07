@@ -59,14 +59,14 @@ export default function Login() {
       footer={
         <>
           New to FileForge?{' '}
-          <Link to="/register" state={location.state} className="font-semibold text-blue-600 hover:underline">
+          <Link to="/register" state={location.state} className="font-semibold text-link hover:underline">
             Create an account
           </Link>
         </>
       }
     >
       {error && (
-        <div role="alert" className="mt-4 rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div role="alert" className="mt-4 rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-danger">
           {error}
         </div>
       )}
@@ -100,7 +100,7 @@ export default function Login() {
             <Link
               to="/forgot-password"
               state={{ email }}
-              className="text-sm font-medium text-blue-600 hover:underline"
+              className="text-sm font-medium text-link hover:underline"
             >
               Forgot password?
             </Link>
@@ -126,7 +126,7 @@ export default function Login() {
         type="button"
         onClick={handleGoogle}
         disabled={loading}
-        className="flex w-full items-center justify-center gap-3 rounded-xl border border-slate-200 bg-white py-2.5 font-medium text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
+        className="flex w-full items-center justify-center gap-3 rounded-xl border border-slate-200 bg-surface py-2.5 font-medium text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
       >
         <GoogleIcon />
         Continue with Google

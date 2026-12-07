@@ -15,9 +15,9 @@ function Page({ title, children }) {
         <p className="mt-2 text-sm text-slate-500">Last updated: {UPDATED}</p>
         <div className="mt-8 space-y-8 text-slate-700">{children}</div>
         <p className="mt-12 text-sm text-slate-500">
-          <Link to="/terms" className="font-medium text-blue-600 hover:underline">Terms of Service</Link>
+          <Link to="/terms" className="font-medium text-link hover:underline">Terms of Service</Link>
           {' · '}
-          <Link to="/privacy" className="font-medium text-blue-600 hover:underline">Privacy Policy</Link>
+          <Link to="/privacy" className="font-medium text-link hover:underline">Privacy Policy</Link>
         </p>
       </main>
     </div>

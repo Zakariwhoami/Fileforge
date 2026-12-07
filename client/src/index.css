@@ -1,5 +1,19 @@
 @import "tailwindcss";
 
+/* Lets you write dark: variants in future, driven by the "dark" class on <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Named colours for jobs where one Tailwind colour would need to be two different things in dark mode.
+   For example "white" is a card background (should turn dark) and also button text (must stay white). */
+@theme {
+  --color-surface: #ffffff;
+  --color-link: #2563eb;
+  --color-link-strong: #1d4ed8;
+  --color-danger: #b91c1c;
+  --color-success: #15803d;
+  --color-warning: #78350f;
+}
+
 /* Optional custom font: uncomment these two blocks to use Figtree.
 @import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap');
 
@@ -17,4 +31,47 @@ body {
   background-color: #ffffff;
   color: #0f172a;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Dark mode: the same classes, with the colours behind them swapped.
+   Greys are reversed (light text, dark backgrounds). Blues, reds, greens and ambers become dark tints. */
+html.dark {
+  color-scheme: dark;
+
+  --color-surface: #131c2f;
+
+  --color-slate-50: #0b1220;
+  --color-slate-100: #1b2740;
+  --color-slate-200: #28364f;
+  --color-slate-300: #3a4a67;
+  --color-slate-400: #7b8aa6;
+  --color-slate-500: #9aa8c0;
+  --color-slate-600: #b0bbce;
+  --color-slate-700: #cbd3e1;
+  --color-slate-800: #e0e6ef;
+  --color-slate-900: #f3f6fa;
+
+  --color-blue-50: #14264d;
+  --color-blue-100: #1e3a70;
+  --color-blue-300: #3b66b8;
+  --color-blue-400: #5b8def;
+
+  --color-link: #7ab0ff;
+  --color-link-strong: #a5c8ff;
+  --color-danger: #fca5a5;
+  --color-success: #86efac;
+  --color-warning: #fcd34d;
+
+  --color-red-50: #2b1519;
+  --color-red-100: #512129;
+  --color-red-200: #6d2a33;
+  --color-green-50: #0f2a1d;
+  --color-green-200: #1c5d38;
+  --color-amber-50: #2b2109;
+  --color-amber-100: #55400f;
+}
+
+html.dark body {
+  background-color: #0b1220;
+  color: #f3f6fa;
 }

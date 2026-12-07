@@ -60,14 +60,14 @@ export default function Register() {
       footer={
         <>
           Already have an account?{' '}
-          <Link to="/login" state={location.state} className="font-semibold text-blue-600 hover:underline">
+          <Link to="/login" state={location.state} className="font-semibold text-link hover:underline">
             Log in
           </Link>
         </>
       }
     >
       {error && (
-        <div role="alert" className="mt-4 rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div role="alert" className="mt-4 rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-danger">
           {error}
         </div>
       )}
@@ -128,7 +128,7 @@ export default function Register() {
         type="button"
         onClick={handleGoogle}
         disabled={loading}
-        className="flex w-full items-center justify-center gap-3 rounded-xl border border-slate-200 bg-white py-2.5 font-medium text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
+        className="flex w-full items-center justify-center gap-3 rounded-xl border border-slate-200 bg-surface py-2.5 font-medium text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
       >
         <GoogleIcon />
         Continue with Google
@@ -136,8 +136,8 @@ export default function Register() {
 
       <p className="mt-4 text-center text-xs text-slate-500">
         By creating an account you agree to our{' '}
-        <Link to="/terms" className="font-medium text-blue-600 hover:underline">Terms</Link> and{' '}
-        <Link to="/privacy" className="font-medium text-blue-600 hover:underline">Privacy Policy</Link>.
+        <Link to="/terms" className="font-medium text-link hover:underline">Terms</Link> and{' '}
+        <Link to="/privacy" className="font-medium text-link hover:underline">Privacy Policy</Link>.
       </p>
     </AuthLayout>
   )

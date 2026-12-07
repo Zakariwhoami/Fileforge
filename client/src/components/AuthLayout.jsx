@@ -1,10 +1,11 @@
 import { ArrowRight, FileText, Image as ImageIcon } from 'lucide-react'
 import { Logo } from './ui'
+import ThemeToggle from './ThemeToggle'
 
 function FileChip({ icon: Icon, name, note }) {
   return (
-    <div className="flex min-w-0 flex-1 items-center gap-3 rounded-xl border border-blue-100 bg-white px-3.5 py-3 shadow-sm">
-      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+    <div className="flex min-w-0 flex-1 items-center gap-3 rounded-xl border border-blue-100 bg-surface px-3.5 py-3 shadow-sm">
+      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-link">
         <Icon size={18} />
       </div>
       <div className="min-w-0">
@@ -27,7 +28,7 @@ function Conversion({ from, to }) {
 
 export default function AuthLayout({ title, subtitle, children, footer }) {
   return (
-    <div className="grid min-h-dvh bg-white lg:grid-cols-[1fr_1.1fr]">
+    <div className="grid min-h-dvh bg-surface lg:grid-cols-[1fr_1.1fr]">
       <aside className="hidden flex-col justify-between bg-blue-50 p-12 lg:flex">
         <Logo />
 
@@ -57,7 +58,10 @@ export default function AuthLayout({ title, subtitle, children, footer }) {
         </p>
       </aside>
 
-      <main className="flex items-center justify-center px-6 py-6 sm:py-8">
+      <main className="relative flex items-center justify-center px-6 py-6 sm:py-8">
+        <div className="absolute right-4 top-4">
+          <ThemeToggle />
+        </div>
         <div className="w-full max-w-md">
           <Logo className="mb-4 lg:hidden" />
 

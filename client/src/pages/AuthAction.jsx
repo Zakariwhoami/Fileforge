@@ -90,7 +90,7 @@ export default function AuthAction() {
   }
 
   const footer = (
-    <Link to="/" className="font-semibold text-blue-600 hover:underline">
+    <Link to="/" className="font-semibold text-link hover:underline">
       Back to FileForge
     </Link>
   )
@@ -99,7 +99,7 @@ export default function AuthAction() {
   if (phase === 'loading') {
     return (
       <AuthLayout title="One moment" subtitle="We are checking your link." footer={footer}>
-        <Loader2 size={32} className="mt-8 animate-spin text-blue-600" />
+        <Loader2 size={32} className="mt-8 animate-spin text-link" />
       </AuthLayout>
     )
   }
@@ -112,7 +112,7 @@ export default function AuthAction() {
         footer={footer}
       >
         {error && (
-          <div role="alert" className="mt-4 rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-700">
+          <div role="alert" className="mt-4 rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-danger">
             {error}
           </div>
         )}

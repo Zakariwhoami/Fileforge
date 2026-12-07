@@ -61,19 +61,19 @@ export default function Pricing() {
         </p>
 
         {error && (
-          <p role="alert" className="mt-5 rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-700">
+          <p role="alert" className="mt-5 rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-danger">
             {error}
           </p>
         )}
 
         <div className="mt-8 grid gap-5 md:grid-cols-3">
-          <div className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6">
+          <div className="flex flex-col rounded-2xl border border-slate-200 bg-surface p-6">
             <h2 className="text-lg font-semibold text-slate-900">Guest</h2>
             <p className="mt-1 text-sm text-slate-500">Try it right now</p>
             <p className="mt-4 text-3xl font-semibold text-slate-900">No account</p>
             <ul className="mt-5 flex-1 space-y-2.5 text-sm text-slate-700">
               {['3 conversions per day', 'Compress and convert images only', 'Files up to 50 MB', 'Sign up free to download'].map((f) => (
-                <li key={f} className="flex gap-2"><Check size={18} className="mt-0.5 shrink-0 text-blue-600" />{f}</li>
+                <li key={f} className="flex gap-2"><Check size={18} className="mt-0.5 shrink-0 text-link" />{f}</li>
               ))}
             </ul>
             <Link to="/tools/compress-image" className="mt-6 block rounded-xl border border-slate-200 py-2.5 text-center font-semibold text-slate-700 hover:bg-slate-50">
@@ -81,13 +81,13 @@ export default function Pricing() {
             </Link>
           </div>
 
-          <div className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6">
+          <div className="flex flex-col rounded-2xl border border-slate-200 bg-surface p-6">
             <h2 className="text-lg font-semibold text-slate-900">Free</h2>
             <p className="mt-1 text-sm text-slate-500">For occasional use</p>
             <p className="mt-4 text-3xl font-semibold text-slate-900">{prices ? money(prices.symbol, 0) : '0'}</p>
             <ul className="mt-5 flex-1 space-y-2.5 text-sm text-slate-700">
               {['10 conversions per day', 'All tools, including Word to PDF and PDF compression', 'Merge PDFs and combine images into a PDF', 'Files up to 25 MB', 'Download your files'].map((f) => (
-                <li key={f} className="flex gap-2"><Check size={18} className="mt-0.5 shrink-0 text-blue-600" />{f}</li>
+                <li key={f} className="flex gap-2"><Check size={18} className="mt-0.5 shrink-0 text-link" />{f}</li>
               ))}
             </ul>
             <Link
@@ -99,7 +99,7 @@ export default function Pricing() {
             </Link>
           </div>
 
-          <div className="flex flex-col rounded-2xl border border-blue-600 bg-white p-6 ring-4 ring-blue-50">
+          <div className="flex flex-col rounded-2xl border border-blue-600 bg-surface p-6 ring-4 ring-blue-50">
             <h2 className="text-lg font-semibold text-slate-900">Premium</h2>
             <p className="mt-1 text-sm text-slate-500">For regular use</p>
 
@@ -123,12 +123,12 @@ export default function Pricing() {
               <span className="text-base font-normal text-slate-500">/{interval === 'year' ? 'year' : 'month'}</span>
             </p>
             {prices && interval === 'year' && saving > 0 && (
-              <p className="mt-1 text-sm font-medium text-green-700">Save {saving}% compared with monthly</p>
+              <p className="mt-1 text-sm font-medium text-success">Save {saving}% compared with monthly</p>
             )}
 
             <ul className="mt-5 flex-1 space-y-2.5 text-sm text-slate-700">
               {['Unlimited conversions', 'Several files at once, in one ZIP download', 'Files up to 100 MB', 'Everything in Free'].map((f) => (
-                <li key={f} className="flex gap-2"><Check size={18} className="mt-0.5 shrink-0 text-blue-600" />{f}</li>
+                <li key={f} className="flex gap-2"><Check size={18} className="mt-0.5 shrink-0 text-link" />{f}</li>
               ))}
             </ul>
 
@@ -142,7 +142,7 @@ export default function Pricing() {
                         onClick={() => setMethod(m)}
                         aria-pressed={method === m}
                         className={`rounded-md px-3 py-1.5 transition ${
-                          method === m ? 'bg-slate-900 text-white' : 'text-slate-600 hover:text-slate-900'
+                          method === m ? 'bg-blue-600 text-white' : 'text-slate-600 hover:text-slate-900'
                         }`}
                       >
                         {m === 'banktransfer' ? 'Bank transfer' : 'Card'}
@@ -161,7 +161,7 @@ export default function Pricing() {
                     <select
                       value={prices.currency}
                       onChange={(e) => setCurrency(e.target.value)}
-                      className="rounded-md border border-slate-200 bg-white px-2 py-1 text-xs text-slate-700"
+                      className="rounded-md border border-slate-200 bg-surface px-2 py-1 text-xs text-slate-700"
                     >
                       {prices.currencies.map((c) => (
                         <option key={c.code} value={c.code}>{c.code}</option>
@@ -173,7 +173,7 @@ export default function Pricing() {
             )}
 
             {isPremium && (
-              <p className="mt-4 rounded-lg bg-green-50 px-3 py-2 text-sm text-green-800">
+              <p className="mt-4 rounded-lg bg-green-50 px-3 py-2 text-sm text-success">
                 You are Premium
                 {usage.premiumUntil
                   ? ` until ${new Date(usage.premiumUntil).toLocaleDateString([], { dateStyle: 'medium' })}`

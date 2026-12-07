@@ -31,9 +31,30 @@ export function Logo({ className = '' }) {
     >
       <LogoMark />
       <span>
-        File<span className="text-blue-600">Forge.</span>
+        File<span className="text-link">Forge.</span>
       </span>
     </Link>
+  )
+}
+
+export function AccountIcon({ size = 22, className = '' }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="10" />
+      <circle cx="12" cy="10" r="3.2" />
+      <path d="M5.8 18.6c1.4-2.3 3.6-3.4 6.2-3.4s4.8 1.1 6.2 3.4" />
+    </svg>
   )
 }
 
@@ -58,7 +79,7 @@ export function Field({ label, icon: Icon, type = 'text', id, ...props }) {
         {label}
       </label>
 
-      <div className="mt-1.5 flex items-center rounded-xl border border-slate-200 bg-white px-3.5 transition focus-within:border-blue-500 focus-within:ring-4 focus-within:ring-blue-100">
+      <div className="mt-1.5 flex items-center rounded-xl border border-slate-200 bg-surface px-3.5 transition focus-within:border-blue-500 focus-within:ring-4 focus-within:ring-blue-100">
         <Icon size={18} className="shrink-0 text-slate-400" />
 
         <input
@@ -80,25 +101,5 @@ export function Field({ label, icon: Icon, type = 'text', id, ...props }) {
         )}
       </div>
     </div>
-  )
-}
-
-export function AccountIcon({ size = 18, className = '' }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className={className}
-    >
-      <circle cx="12" cy="8" r="4" />
-      <path d="M4 20a8 8 0 0 1 16 0" />
-    </svg>
   )
 }

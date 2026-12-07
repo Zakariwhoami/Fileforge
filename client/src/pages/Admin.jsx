@@ -69,9 +69,9 @@ function Btn({ children, onClick, danger }) {
 function Badge({ children, tone = 'slate' }) {
   const tones = {
     slate: 'bg-slate-100 text-slate-600',
-    blue: 'bg-blue-50 text-blue-700',
-    red: 'bg-red-50 text-red-700',
-    green: 'bg-green-50 text-green-700',
+    blue: 'bg-blue-50 text-link-strong',
+    red: 'bg-red-50 text-danger',
+    green: 'bg-green-50 text-success',
   }
   return <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${tones[tone]}`}>{children}</span>
 }
@@ -79,7 +79,7 @@ function Badge({ children, tone = 'slate' }) {
 function Table({ head, children, loading, empty }) {
   const rows = Array.isArray(children) ? children.length : children ? 1 : 0
   return (
-    <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+    <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-surface">
       <table className="min-w-full divide-y divide-slate-100">
         <thead className="bg-slate-50">
           <tr>{head.map((h) => <th key={h} className={th}>{h}</th>)}</tr>
@@ -106,7 +106,7 @@ function Pager({ page, setPage, hasMore }) {
 function Notice({ error, message }) {
   const text = message || error?.message
   return text ? (
-    <p role="alert" className="mb-3 rounded-xl border border-red-100 bg-red-50 px-4 py-2.5 text-sm text-red-700">
+    <p role="alert" className="mb-3 rounded-xl border border-red-100 bg-red-50 px-4 py-2.5 text-sm text-danger">
       {text}
     </p>
   ) : null
@@ -114,7 +114,7 @@ function Notice({ error, message }) {
 
 function Stat({ label, value }) {
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-4">
+    <div className="rounded-2xl border border-slate-200 bg-surface p-4">
       <p className="text-2xl font-semibold text-slate-900">{value ?? '-'}</p>
       <p className="mt-1 text-sm text-slate-500">{label}</p>
     </div>
@@ -136,7 +136,7 @@ function Overview({ stats }) {
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5">
+        <div className="rounded-2xl border border-slate-200 bg-surface p-5">
           <h2 className="font-semibold text-slate-900">Tools used, last 7 days</h2>
           <ul className="mt-3 space-y-2 text-sm">
             {tools.length === 0 && <li className="text-slate-500">No activity yet.</li>}
@@ -149,7 +149,7 @@ function Overview({ stats }) {
           </ul>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5">
+        <div className="rounded-2xl border border-slate-200 bg-surface p-5">
           <h2 className="font-semibold text-slate-900">Countries, last 30 days</h2>
           <ul className="mt-3 space-y-2 text-sm">
             {countries.length === 0 && <li className="text-slate-500">No activity yet.</li>}
@@ -192,7 +192,7 @@ function Users({ openActivity }) {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search name or email"
-          className="w-64 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-blue-500"
+          className="w-64 rounded-lg border border-slate-200 bg-surface px-3 py-2 text-sm outline-none focus:border-blue-500"
         />
         <select
           value={plan}
@@ -200,7 +200,7 @@ function Users({ openActivity }) {
             setPage(0)
             setPlan(e.target.value)
           }}
-          className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm"
+          className="rounded-lg border border-slate-200 bg-surface px-3 py-2 text-sm"
         >
           <option value="">All plans</option>
           <option value="free">Free</option>
@@ -346,7 +346,7 @@ function Activity({ filter, clearFilter }) {
       {filtered && (
         <p className="mb-3 text-sm text-slate-600">
           Showing one {filter.userId ? 'user' : filter.guestId ? 'guest' : 'IP address'}.{' '}
-          <button onClick={clearFilter} className="font-medium text-blue-600 hover:underline">
+          <button onClick={clearFilter} className="font-medium text-link hover:underline">
             Show everyone
           </button>
         </p>
@@ -441,7 +441,7 @@ function Payments() {
           <p className="text-sm text-slate-500 sm:col-span-4">No payments in the last 30 days.</p>
         )}
         {summary.map((s) => (
-          <div key={s.currency} className="rounded-2xl border border-slate-200 bg-white p-4">
+          <div key={s.currency} className="rounded-2xl border border-slate-200 bg-surface p-4">
             <p className="text-2xl font-semibold text-slate-900">{money(s.currency, s.revenue)}</p>
             <p className="mt-1 text-sm text-slate-500">Paid in 30 days ({s.paid} payments)</p>
             <p className="mt-2 text-xs text-slate-500">{s.pending} pending, {s.failed} failed</p>
@@ -456,7 +456,7 @@ function Payments() {
             setPage(0)
             setStatus(e.target.value)
           }}
-          className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm"
+          className="rounded-lg border border-slate-200 bg-surface px-3 py-2 text-sm"
         >
           <option value="">All payments</option>
           <option value="paid">Paid</option>
@@ -570,7 +570,7 @@ export default function Admin() {
               }}
               className={`shrink-0 border-b-2 px-4 py-2.5 text-sm font-medium transition ${
                 tab === name
-                  ? 'border-blue-600 text-blue-700'
+                  ? 'border-blue-600 text-link-strong'
                   : 'border-transparent text-slate-500 hover:text-slate-800'
               }`}
             >

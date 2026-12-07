@@ -39,7 +39,7 @@ export default function ForgotPassword() {
   const backToLogin = (
     <Link
       to="/login"
-      className="inline-flex items-center gap-1.5 font-semibold text-blue-600 hover:underline"
+      className="inline-flex items-center gap-1.5 font-semibold text-link hover:underline"
     >
       <ArrowLeft size={16} />
       Back to log in
@@ -54,7 +54,7 @@ export default function ForgotPassword() {
         footer={backToLogin}
       >
         <div className="mt-6 flex gap-3 rounded-xl border border-blue-100 bg-blue-50 px-4 py-4 text-sm text-slate-700">
-          <MailCheck size={20} className="mt-0.5 shrink-0 text-blue-600" />
+          <MailCheck size={20} className="mt-0.5 shrink-0 text-link" />
           <p>
             The email can take a few minutes to arrive. Check your spam folder
             if you don't see it.
@@ -64,7 +64,7 @@ export default function ForgotPassword() {
         <button
           type="button"
           onClick={() => setSent(false)}
-          className="mt-5 w-full rounded-xl border border-slate-200 bg-white py-2.5 font-medium text-slate-700 transition hover:bg-slate-50"
+          className="mt-5 w-full rounded-xl border border-slate-200 bg-surface py-2.5 font-medium text-slate-700 transition hover:bg-slate-50"
         >
           Use a different email
         </button>
@@ -79,7 +79,7 @@ export default function ForgotPassword() {
       footer={backToLogin}
     >
       {error && (
-        <div role="alert" className="mt-4 rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div role="alert" className="mt-4 rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-danger">
           {error}
         </div>
       )}
