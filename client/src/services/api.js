@@ -1,9 +1,6 @@
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000'
-
 import { auth } from '../firebase/config'
 import { API_ROOT } from '../config'
-// then use `${API_ROOT}/api/auth/sync` where it used the old address
 
 export async function syncUser() {
   const currentUser = auth.currentUser
@@ -14,7 +11,7 @@ export async function syncUser() {
 
   const token = await currentUser.getIdToken()
 
-  const response = await fetch(`${API_URL}/api/auth/sync`, {
+  const response = await fetch(`${API_ROOT}/api/auth/sync`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',

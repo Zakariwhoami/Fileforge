@@ -52,7 +52,10 @@ function isThisMachineOrLocalNetwork(origin) {
 app.use(
   cors({
     origin: (origin, callback) => {
-      const allowed = (process.env.CLIENT_ORIGINS || 'http://localhost:5173').split(',')
+      const allowed = (process.env.CLIENT_ORIGINS || 'http://localhost:5173')
+        .split(',')
+        .map((value) => value.trim())
+        .filter(Boolean)
 
       if (!origin || allowed.includes(origin)) return callback(null, true)
       if (process.env.NODE_ENV !== 'production' && isThisMachineOrLocalNetwork(origin)) {
@@ -82,8 +85,8 @@ app.use('/api/files', filesRoutes)
 app.use('/api/admin', adminRoutes)
 app.use('/api/billing', billingRoutes)
 
-app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`)
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`Server running on port ${PORT}`)
   startCleanup()
 })
 

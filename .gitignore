@@ -16,3 +16,6 @@ Thumbs.db
 .env.offline
 emulator
 readmeoffline.md
+
+.env.docker
+.dockerignore
